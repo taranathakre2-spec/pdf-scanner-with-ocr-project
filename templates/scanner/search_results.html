@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Search OCR — ScanText{% endblock %}
+{% block content %}
+<div class="backline"><a href="{% url 'home' %}">← All documents</a></div>
+<p class="eyebrow">FULL-TEXT SEARCH</p><h1>Search your scans.</h1><p class="subhead">Find documents by title or words recognized by OCR.</p>
+<form class="search-form" method="get" action="{% url 'search' %}"><input class="field" name="q" value="{{ query }}" placeholder="Search words or document names…"><button class="primary" type="submit">Search →</button></form>
+{% if query %}
+<h2 class="results-title">Results for “{{ query }}”</h2>
+{% if documents %}<div class="doc-list">{% for doc in documents %}<a class="doc-row" href="{% url 'document_detail' doc.pk %}"><div class="file-icon">TXT</div><div class="doc-info"><strong>{{ doc.title }}</strong><span>{{ doc.status|title }} · {{ doc.uploaded_at|date:"d M Y" }}</span></div><span class="arrow">↗</span></a>{% endfor %}</div>
+{% else %}<div class="empty"><h3>No matching documents</h3><p>Try a different keyword.</p></div>{% endif %}
+{% endif %}
+{% endblock %}

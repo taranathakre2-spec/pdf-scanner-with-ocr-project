@@ -1,0 +1,21 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ScanText — PDF Scanner & OCR{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'scanner/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-icon">▤</span> ScanText</a>
+  <nav><a href="{% url 'home' %}">My documents</a><a href="{% url 'search' %}">Search OCR</a><a href="/admin/">Admin</a></nav>
+</header>
+<main class="container">
+  {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>ScanText · Django + OpenCV + Tesseract OCR</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My documents — ScanText{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><p class="eyebrow">DOCUMENT WORKSPACE</p><h1>Turn scans into <span>searchable text.</span></h1>
+  <p class="subhead">Upload a PDF or image. ScanText cleans the page, runs OCR, and creates a searchable PDF.</p></div>
+  <div class="hero-mark">OCR<span>✦</span></div>
+</section>
+<div class="layout">
+  <section class="panel upload-panel">
+    <div class="section-heading"><div><p class="eyebrow">GET STARTED</p><h2>Scan a document</h2></div><span class="step">01</span></div>
+    <form method="post" action="{% url 'upload' %}" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label for="{{ form.title.id_for_label }}">Document name</label>{{ form.title }}
+      {% for error in form.title.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      <label for="{{ form.original_file.id_for_label }}">Choose file</label>{{ form.original_file }}
+      {% for error in form.original_file.errors %}<p class="error">{{ error }}</p>{% endfor %}
+      <p class="hint">PDF, PNG, JPG, TIFF or BMP · Maximum 20 MB</p>
+      <button class="primary" type="submit">Upload & run OCR <span>→</span></button>
+    </form>
+    <div class="process-note"><span class="dot"></span><div><strong>What happens next?</strong><p>Image cleanup → text recognition → searchable PDF</p></div></div>
+  </section>
+  <section class="documents">
+    <div class="section-heading"><div><p class="eyebrow">YOUR LIBRARY</p><h2>Recent documents</h2></div><span class="count">{{ documents|length }} files</span></div>
+    {% if documents %}
+      <div class="doc-list">{% for doc in documents %}
+      <a class="doc-row" href="{% url 'document_detail' doc.pk %}">
+        <div class="file-icon">PDF</div><div class="doc-info"><strong>{{ doc.title }}</strong><span>{{ doc.uploaded_at|date:"d M Y, H:i" }}</span></div>
+        <span class="status status-{{ doc.status }}">{{ doc.get_status_display }}</span><span class="arrow">↗</span>
+      </a>{% endfor %}</div>
+    {% else %}
+      <div class="empty"><div class="empty-icon">▤</div><h3>No documents yet</h3><p>Your uploaded scans will appear here.</p></div>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

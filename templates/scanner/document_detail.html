@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ doc.title }} — ScanText{% endblock %}
+{% block content %}
+<div class="backline"><a href="{% url 'home' %}">← All documents</a></div>
+<section class="detail-head"><div><p class="eyebrow">DOCUMENT DETAILS</p><h1>{{ doc.title }}</h1><p class="subhead">Uploaded {{ doc.uploaded_at|date:"d M Y, H:i" }}</p></div><span class="status status-{{ doc.status }}">{{ doc.get_status_display }}</span></section>
+{% if doc.status == "complete" %}
+<div class="actionbar">
+  <a class="primary link-button" href="{{ doc.searchable_pdf.url }}" download>Download searchable PDF ↓</a>
+  <a class="secondary link-button" href="{{ doc.original_file.url }}" target="_blank">View original ↗</a>
+</div>
+<div class="panel text-panel"><div class="section-heading"><div><p class="eyebrow">OCR OUTPUT</p><h2>Extracted text</h2></div><button class="secondary small" onclick="navigator.clipboard.writeText(document.getElementById('ocr-text').innerText)">Copy text</button></div>
+<pre id="ocr-text" class="ocr-text">{{ doc.extracted_text }}</pre></div>
+{% elif doc.status == "failed" %}
+<div class="panel"><h2>Processing failed</h2><p>{{ doc.error_message }}</p><p class="hint">Check that Tesseract OCR is installed and available on PATH.</p></div>
+{% else %}<div class="panel"><p>Document is being processed.</p></div>{% endif %}
+<div class="danger-zone"><form method="post" action="{% url 'delete_document' doc.pk %}">{% csrf_token %}<button class="danger" type="submit" onclick="return confirm('Delete this document?')">Delete document</button></form></div>
+{% endblock %}
