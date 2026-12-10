@@ -104,4 +104,4 @@ https://github.com/taranathakre2-spec/pdf-scanner-with-ocr-project
 
 ## Project Screenshots
 
-![Home page](screenshots/home.png)
+![Home page](Screenshot%202026-12-10%20135124.png)
