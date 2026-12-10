@@ -1,67 +1,103 @@
-# PDF Scanner with OCR — Django Project
+PDF Scanner with OCR
 
-A starter-ready Django web app to upload images/PDFs, scan and clean image pages with OpenCV,
-extract searchable text with OCR (Tesseract), create searchable PDFs, and search saved OCR text.
+Project Overview
 
-## Features
-- Upload JPG, JPEG, PNG, TIFF, BMP, or PDF files
-- OpenCV image cleanup: grayscale, denoise, threshold, deskew approximation
-- OCR text extraction with Tesseract
-- Generate searchable PDF output for uploaded images and PDFs
-- Store uploaded file, extracted text, and searchable PDF in SQLite-backed Django models
-- Browse documents and search extracted text
-- Admin interface for document records
+PDF Scanner with OCR is a web-based application developed using Python and Django. It allows users to upload PDF documents, extract text using Optical Character Recognition (OCR), and generate searchable PDF files.
 
-## Requirements
-- Python 3.10+
-- Tesseract OCR installed separately (required by `pytesseract`)
-- Windows, macOS, or Linux
+The main objective of this project is to make document scanning and text extraction easy, fast, and convenient.
 
-## Setup (Windows)
-1. Install Python 3.10+ and tick **Add Python to PATH**.
-2. Install Tesseract OCR for Windows. After installation, note the executable path, commonly:
-   `C:\\Program Files\\Tesseract-OCR\\tesseract.exe`
-3. Open a terminal in this project folder:
-   ```bash
-   python -m venv venv
-   venv\\Scripts\\activate
-   pip install -r requirements.txt
-   ```
-4. If Tesseract is not on PATH, set it before starting Django:
-   ```powershell
-   $env:TESSERACT_CMD="C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
-   ```
-5. Create database tables and an admin user:
-   ```bash
-   python manage.py migrate
-   python manage.py createsuperuser
-   ```
-6. Start the server:
-   ```bash
-   python manage.py runserver
-   ```
-7. Open `http://127.0.0.1:8000/`. Admin is at `/admin/`.
+Features
 
-## Setup (Linux / Ubuntu)
-```bash
-sudo apt update
-sudo apt install tesseract-ocr
-python3 -m venv .venv
-source .venv/bin/activate
+- User Registration and Login
+- PDF Document Upload
+- OCR-based Text Extraction
+- Searchable PDF Generation
+- Extracted Text Display
+- Document Status Tracking
+- Uploaded Document Management
+- Delete Uploaded Documents
+- Django Admin Panel
+- SQLite Database Integration
+
+Technologies Used
+
+Technology| Purpose
+Python| Backend Programming
+Django| Web Framework
+HTML| Frontend Structure
+CSS| Styling
+JavaScript| Interactive Features
+SQLite| Database
+Tesseract OCR| Text Extraction
+Git & GitHub| Version Control
+
+Project Requirements
+
+- Python 3.x
+- Django
+- Tesseract OCR
+- Required Python packages
+
+Installation and Setup
+
+1. Clone the Repository
+
+git clone https://github.com/taranathakre2-spec/pdf-scanner-with-ocr-project.git
+
+2. Open Project Folder
+
+cd pdf-scanner-with-ocr-project
+
+3. Create Virtual Environment
+
+python -m venv venv
+
+4. Activate Virtual Environment (Windows)
+
+venv\Scripts\activate
+
+5. Install Dependencies
+
 pip install -r requirements.txt
+
+6. Install Tesseract OCR
+
+Install Tesseract OCR on your system and configure its executable path in the Django project.
+
+7. Apply Database Migrations
+
 python manage.py migrate
+
+8. Create Admin Account
+
 python manage.py createsuperuser
+
+9. Run the Development Server
+
 python manage.py runserver
-```
 
-## How to use
-1. Upload an image or PDF from the home page.
-2. Wait while OCR runs; multi-page PDFs may take longer.
-3. Open the document detail page to view extracted text and download the searchable PDF.
-4. Use the search box to find words in extracted OCR text.
+Open your browser and visit:
 
-## Notes / limitations
-- OCR accuracy depends on image quality, language packs, rotation, handwriting, and scan resolution.
-- For non-English OCR, install the corresponding Tesseract language data and choose a supported language in `OCR_LANGUAGE`.
-- Large PDFs can take time and memory. This demo processes documents synchronously; for production, use a background task queue.
-- This is a learning project. Add authentication, upload quotas, malware scanning, and private storage before public deployment.
+http://127.0.0.1:8000/
+
+Database
+
+This project uses SQLite as its database to store application data.
+
+Project Purpose
+
+This project was developed as a final-year academic project to demonstrate practical knowledge of Python, Django, database management, web development, and Optical Character Recognition.
+
+Developer
+
+Tarana Thakre
+
+Branch: Computer Science Engineering – Artificial Intelligence and Machine Learning
+
+GitHub Repository
+
+https://github.com/taranathakre2-spec/pdf-scanner-with-ocr-project
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository.
