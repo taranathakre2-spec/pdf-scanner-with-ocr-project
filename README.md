@@ -101,3 +101,7 @@ https://github.com/taranathakre2-spec/pdf-scanner-with-ocr-project
 ---
 
 ⭐ If you find this project useful, feel free to explore the repository.
+
+## Project Screenshots
+
+![Home page](screenshots/home.png)
