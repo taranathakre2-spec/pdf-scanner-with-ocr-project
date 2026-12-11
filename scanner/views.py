@@ -16,7 +16,7 @@ elif os.name == "nt":
 from django.conf import settings
 from django.contrib import messages
 from django.db.models import Q
-from django.http import Http404
+from django.http import Http404, FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 
@@ -85,3 +85,24 @@ def search_documents(request):
             Q(title__icontains=query) | Q(extracted_text__icontains=query)
         )
     return render(request, "scanner/search_results.html", {"query": query, "documents": documents})
+
+
+def download_pdf(request, pk):
+    doc = get_object_or_404(ScannedDocument, pk=pk)
+
+    if not doc.searchable_pdf:
+        raise Http404("Searchable PDF is not available.")
+
+    try:
+        if not doc.searchable_pdf.storage.exists(doc.searchable_pdf.name):
+            raise Http404("PDF file is missing from storage.")
+
+        response = FileResponse(
+            doc.searchable_pdf.open("rb"),
+            as_attachment=True,
+            filename=f"{doc.title}.pdf"
+        )
+        return response
+
+    except FileNotFoundError:
+        raise Http404("PDF file not found.")
